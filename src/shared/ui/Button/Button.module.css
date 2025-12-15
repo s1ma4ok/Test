@@ -1,0 +1,149 @@
+.button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.button:hover:not(:disabled)::before {
+  width: 300px;
+  height: 300px;
+}
+
+.primary {
+  background: linear-gradient(135deg, var(--color-primary), #5568d3);
+  color: white;
+}
+
+.primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--color-primary-dark), #4556b8);
+}
+
+.secondary {
+  background: var(--color-secondary);
+  color: white;
+}
+
+.secondary:hover:not(:disabled) {
+  background: var(--color-secondary-dark);
+}
+
+.success {
+  background: var(--color-success);
+  color: white;
+}
+
+.success:hover:not(:disabled) {
+  background: var(--color-success-dark);
+}
+
+.danger {
+  background: var(--color-danger);
+  color: white;
+}
+
+.danger:hover:not(:disabled) {
+  background: var(--color-danger-dark);
+}
+
+.warning {
+  background: var(--color-warning);
+  color: #212529;
+}
+
+.warning:hover:not(:disabled) {
+  background: var(--color-warning-dark);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .button {
+    padding: 11px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .button {
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .button {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    width: 100%;
+    min-height: 44px;
+  }
+  
+  .fullWidth {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .button {
+    padding: 9px 14px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .button {
+    min-height: 48px; 
+  }
+  
+  .button:hover:not(:disabled) {
+    transform: none;
+  }
+  
+  .button:active:not(:disabled) {
+    transform: scale(0.97);
+    opacity: 0.9;
+  }
+}
